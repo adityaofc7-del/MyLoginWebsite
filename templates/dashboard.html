@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="login-card dashboard-card">
+
+    <h1>Welcome, {{ current_user.username }}!</h1>
+
+    <p class="subtitle">You are successfully logged in.</p>
+
+    <div class="dashboard-info">
+        <p><strong>Account status:</strong> Active</p>
+        <p><strong>Authentication:</strong> Verified</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="login-btn">Logout</button>
+    </form>
+
+</div>
+
+{% endblock %}
